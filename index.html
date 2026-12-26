@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Formwell — Self-Hosted Drag-and-Drop Form Builder | $39 Once</title>
+  <meta name="description" content="Stop paying $30/mo for Typeform. Formwell is a self-hosted drag-and-drop form builder for forms, quizzes, and Stripe payment forms with conditional logic. Node.js and SQLite, zero npm dependencies, no WordPress. $39 once.">
+  <link rel="canonical" href="https://sweventech.github.io/formwell/">
+  <meta name="robots" content="index,follow">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Formwell">
+  <meta property="og:title" content="Formwell — Stop paying $30/mo for Typeform. Own your form builder.">
+  <meta property="og:description" content="Self-hosted drag-and-drop forms, quizzes, and Stripe payment forms. Zero npm dependencies. $39 once, or $99 Agency.">
+  <meta property="og:url" content="https://sweventech.github.io/formwell/">
+  <meta property="og:image" content="https://raw.githubusercontent.com/SwevenTech/formwell/main/assets/cover.png">
+  <meta property="og:image:alt" content="Formwell self-hosted form builder">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Formwell — Own your form builder for $39 once">
+  <meta name="twitter:description" content="Self-hosted drag-and-drop form builder. No WordPress, no monthly fees.">
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/SwevenTech/formwell/main/assets/cover.png">
+  <link rel="icon" href="assets/cover.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Formwell",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Node.js 22.13 or newer",
+    "description": "Self-hosted drag-and-drop form builder for forms, quizzes, and Stripe payment forms with conditional logic. Zero npm dependencies, one SQLite file, no WordPress.",
+    "url": "https://sweventech.github.io/formwell/",
+    "image": "https://raw.githubusercontent.com/SwevenTech/formwell/main/assets/cover.png",
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "Standard license",
+        "price": "39.00",
+        "priceCurrency": "USD",
+        "url": "https://formwellapp.gumroad.com/l/mpsgks",
+        "availability": "https://schema.org/InStock"
+      },
+      {
+        "@type": "Offer",
+        "name": "Agency license",
+        "price": "99.00",
+        "priceCurrency": "USD",
+        "url": "https://formwellapp.gumroad.com/l/mpsgks",
+        "availability": "https://schema.org/InStock"
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #070a1a;
+      --bg2: #0c1230;
+      --card: rgba(255,255,255,.045);
+      --line: rgba(165,180,252,.22);
+      --text: #e8ecff;
+      --muted: #b7c0de;
+      --accent: #8b9cff;
+      --cyan: #67e8f9;
+      --pink: #f0abfc;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(ellipse 70% 45% at 8% -8%, rgba(99,102,241,.45), transparent 62%),
+        radial-gradient(ellipse 50% 40% at 100% 0%, rgba(34,211,238,.22), transparent 60%),
+        linear-gradient(180deg, #080b1d, #070a1a 40%, #0a0e24);
+      line-height: 1.55;
+    }
+    a { color: var(--cyan); }
+    img { max-width: 100%; height: auto; display: block; }
+    .wrap { width: min(1120px, calc(100% - 32px)); margin: 0 auto; }
+    header {
+      position: sticky; top: 0; z-index: 5;
+      backdrop-filter: blur(14px);
+      background: rgba(7,10,26,.78);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; }
+    .brand { font-weight: 800; letter-spacing: -.03em; font-size: 20px; color: #fff; text-decoration: none; }
+    .brand span { background: linear-gradient(90deg, #a5b4fc, #67e8f9); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .nav-links { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 12px 18px; border-radius: 12px; font-weight: 750; text-decoration: none;
+      color: #fff; background: linear-gradient(135deg, #6366f1, #8b5cf6 55%, #06b6d4);
+      box-shadow: 0 12px 30px -12px rgba(99,102,241,.9);
+    }
+    .btn.ghost { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.18); box-shadow: none; }
+    .btn.small { padding: 8px 12px; font-size: 14px; }
+    .hero { display: grid; grid-template-columns: 1.05fr .95fr; gap: 36px; align-items: center; padding: 64px 0 36px; }
+    h1 { font-size: clamp(34px, 5.4vw, 60px); line-height: 1.04; letter-spacing: -.035em; margin: 0 0 16px; }
+    h1 em { font-style: normal; background: linear-gradient(90deg, #a5b4fc, #67e8f9, #f0abfc); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lead { font-size: 18px; color: var(--muted); margin: 0 0 22px; max-width: 38rem; }
+    .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+    .note { color: var(--muted); font-size: 14px; margin-top: 14px; }
+    .shot { border-radius: 18px; border: 1px solid var(--line); box-shadow: 0 30px 80px -30px rgba(0,0,0,.8); }
+    section { padding: 42px 0; }
+    h2 { font-size: clamp(26px, 3.4vw, 38px); letter-spacing: -.03em; margin: 0 0 10px; }
+    .sub { color: var(--muted); margin: 0 0 24px; max-width: 46rem; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+    .card h3 { margin: 0 0 6px; font-size: 17px; }
+    .card p { margin: 0; color: var(--muted); font-size: 15px; }
+    .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    figure { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+    figcaption { padding: 12px 14px 14px; color: var(--muted); font-size: 14px; }
+    figcaption strong { color: var(--text); display: block; margin-bottom: 2px; }
+    table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+    th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: #c7d2fe; }
+    tr:last-child td { border-bottom: 0; }
+    .win { color: #a7f3d0; font-weight: 750; }
+    .prices { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .price { padding: 24px; }
+    .price .amt { font-size: 44px; font-weight: 800; letter-spacing: -.04em; margin: 6px 0; }
+    .price ul { margin: 0 0 18px; padding-left: 18px; color: var(--muted); }
+    .price.featured { border-color: rgba(103,232,249,.55); box-shadow: 0 0 0 1px rgba(103,232,249,.25) inset; }
+    details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 4px 16px; margin: 10px 0; }
+    summary { cursor: pointer; font-weight: 700; padding: 12px 0; }
+    details p { color: var(--muted); margin: 0 0 14px; }
+    footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--muted); font-size: 14px; }
+    .fine { font-size: 13px; color: #93a0c4; margin-top: 12px; }
+    @media (max-width: 860px) {
+      .hero, .grid, .shots, .prices { grid-template-columns: 1fr; }
+      .nav-links .hide-sm { display: none; }
+      .hero { padding-top: 36px; }
+      table { display: block; overflow-x: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top">Form<span>well</span></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="hide-sm" href="#features">Features</a>
+        <a class="hide-sm" href="#compare">Compare</a>
+        <a class="hide-sm" href="#pricing">Pricing</a>
+        <a class="btn ghost small" href="https://formwell-demo.onrender.com/demo">Try Live Demo</a>
+        <a class="btn small" href="https://formwellapp.gumroad.com/l/mpsgks">Get Formwell — $39 Once</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <section class="hero">
+      <div>
+        <p class="note" style="margin-top:0">Self-hosted · Node.js + SQLite · No WordPress</p>
+        <h1>Stop paying $30/mo for Typeform. <em>Own your form builder.</em></h1>
+        <p class="lead">Formwell is a drag-and-drop builder for forms, quizzes, and Stripe payment forms, with conditional logic. It runs on your own server, stores responses in one SQLite file, and costs $39 once.</p>
+        <div class="cta">
+          <a class="btn" href="https://formwell-demo.onrender.com/demo">Try Live Demo</a>
+          <a class="btn ghost" href="https://formwellapp.gumroad.com/l/mpsgks">Get Formwell — $39 Once</a>
+        </div>
+        <p class="note">No sign-up for the demo. Standard $39 or Agency $99, one-time. Zero npm dependencies.</p>
+      </div>
+      <img class="shot" src="assets/cover.png" width="1280" height="720" alt="Formwell cover showing a multi-step project quote request">
+    </section>
+
+    <section id="features">
+      <h2>Everything you need, on your server</h2>
+      <p class="sub">Build the form, publish a link or embed it, and keep the responses in a file you control.</p>
+      <div class="grid">
+        <article class="card"><h3>Drag-and-drop builder</h3><p>Click or drag from 21 field types onto the canvas and build multi-page forms with a progress bar.</p></article>
+        <article class="card"><h3>Conditional logic</h3><p>Show fields only when they are needed, so long forms stay short for the person filling them in.</p></article>
+        <article class="card"><h3>Multi-step quizzes &amp; calculators</h3><p>Score answers, set a pass mark, review correct answers, and use calculation fields for live estimates and totals.</p></article>
+        <article class="card"><h3>Payment forms</h3><p>Take Stripe Checkout payments or offer pay later. Price options, quantities, and 28 currencies. Formwell takes no cut.</p></article>
+        <article class="card"><h3>Single SQLite file</h3><p>Forms and responses live in <code>data/formwell.db</code>, plus an uploads folder. No database server to run.</p></article>
+        <article class="card"><h3>Zero npm dependencies</h3><p>No npm install, no PHP, no WordPress. Requires Node.js 22.13 or newer. Node 24 LTS is recommended.</p></article>
+        <article class="card"><h3>Deploy on a VPS, Render, Railway, or Docker</h3><p>Download, run <code>node server.js</code>, and set a password. Put it behind HTTPS when other people need to fill in your forms.</p></article>
+        <article class="card"><h3>7 languages</h3><p>English, Spanish, French, German, Portuguese, Italian, and Dutch. Respondents pick a language from a menu.</p></article>
+        <article class="card"><h3>Embed anywhere</h3><p>Each form has a public link and can be embedded with an auto-resizing script or a plain iframe.</p></article>
+      </div>
+    </section>
+
+    <section id="screens">
+      <h2>See the builder and the forms</h2>
+      <p class="sub">Screenshots from the public demo, which resets every 30 minutes.</p>
+      <div class="shots">
+        <figure>
+          <img src="assets/builder-editor.png" width="1280" height="900" loading="lazy" alt="Formwell drag-and-drop builder editor">
+          <figcaption><strong>Drag-and-drop builder</strong> Multi-page forms, conditional logic, and calculation fields.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/quiz-result.png" width="1280" height="900" loading="lazy" alt="Quiz result screen with score and answer review">
+          <figcaption><strong>Quiz results</strong> Points per answer, a pass mark, and a correct-answer review.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/payment-form.png" width="1280" height="900" loading="lazy" alt="Payment form with ticket price options">
+          <figcaption><strong>Payment forms</strong> Price options, quantity, a running total, and pay later or Stripe Checkout.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/quote-spanish.png" width="1280" height="900" loading="lazy" alt="Multi-page quote form in Spanish">
+          <figcaption><strong>Quote form in Spanish</strong> The same form, with built-in language switching.</figcaption>
+        </figure>
+      </div>
+      <div class="cta" style="margin-top:22px">
+        <a class="btn" href="https://formwell-demo.onrender.com/demo">Try Live Demo</a>
+        <a class="btn ghost" href="https://formwellapp.gumroad.com/l/mpsgks">Get Formwell — $39 Once</a>
+      </div>
+    </section>
+
+    <section id="compare">
+      <h2>3-year cost comparison</h2>
+      <p class="sub">Hosted builders bill every month. Formwell is a one-time license you run yourself. Competitor prices checked on their public pricing pages on December 25, 2026.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>How you pay</th>
+            <th>About 1 year</th>
+            <th>About 3 years</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Formwell Standard</strong></td>
+            <td>One-time, one installation</td>
+            <td class="win">$39 once</td>
+            <td class="win">$39</td>
+          </tr>
+          <tr>
+            <td><strong>Formwell Agency</strong></td>
+            <td>One-time, unlimited client sites for one freelancer or agency</td>
+            <td class="win">$99 once</td>
+            <td class="win">$99</td>
+          </tr>
+          <tr>
+            <td>Typeform Basic to Business</td>
+            <td>Subscription. Basic is $28/mo billed annually ($336/yr) or $39/mo billed monthly ($468/yr). Business is $91/mo billed annually ($1,092/yr).</td>
+            <td>~$336–$1,092+/yr</td>
+            <td>~$1,008–$3,276+</td>
+          </tr>
+          <tr>
+            <td>Jotform Bronze</td>
+            <td>Subscription. $34/mo billed annually ($408/yr) or $39/mo billed monthly.</td>
+            <td>~$408+/yr</td>
+            <td>~$1,224+</td>
+          </tr>
+          <tr>
+            <td>Tally Pro</td>
+            <td>Subscription. The pricing page shows $24/mo. Tally’s Pro help page lists $29/mo or $290/yr.</td>
+            <td>~$288–$348/yr</td>
+            <td>~$864–$1,044</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="fine">Typeform, Jotform, and Tally are trademarks of their owners. Formwell is not affiliated with them. Hosted plans include their own hosting; with Formwell you provide a server that can run Node.js. List prices change, and free tiers exist on some hosted builders with limits. <a href="https://github.com/SwevenTech/formwell/blob/main/comparisons/vs-typeform-jotform.md">Read the comparison notes</a>.</p>
+    </section>
+
+    <section id="pricing">
+      <h2>Pay once. Keep the builder.</h2>
+      <p class="sub">Both licenses are on the same Gumroad page. Choose Standard or Agency at checkout.</p>
+      <div class="prices">
+        <article class="card price featured">
+          <h3>Standard</h3>
+          <div class="amt">$39</div>
+          <p class="note" style="margin-top:0">One-time · one installation</p>
+          <ul>
+            <li>For yourself or one client, with any number of forms</li>
+            <li>Full source code, setup guide, and automated tests</li>
+            <li>A separate local copy for development or testing is allowed</li>
+          </ul>
+          <a class="btn" href="https://formwellapp.gumroad.com/l/mpsgks">Get Formwell — $39 Once</a>
+        </article>
+        <article class="card price">
+          <h3>Agency</h3>
+          <div class="amt">$99</div>
+          <p class="note" style="margin-top:0">One-time · unlimited client sites</p>
+          <ul>
+            <li>One freelancer or agency, any number of their own clients and projects</li>
+            <li>You may charge clients for setup, customization, or hosting</li>
+            <li>No reselling or redistributing the source code</li>
+          </ul>
+          <a class="btn ghost" href="https://formwellapp.gumroad.com/l/mpsgks">Get Agency — $99 Once</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2>FAQ</h2>
+      <details>
+        <summary>What do I need to run Formwell?</summary>
+        <p>Node.js 22.13 or newer (Node 24 LTS is recommended) on your computer or any host that can run Node.js. There is no WordPress, PHP, database server, or npm install. Everything is stored in one local SQLite file, <code>data/formwell.db</code>, plus an uploads folder.</p>
+      </details>
+      <details>
+        <summary>Can I try it before I buy?</summary>
+        <p>Yes. The <a href="https://formwell-demo.onrender.com/demo">live demo</a> lets you fill out demo forms and use the builder without signing up. Settings, passwords, and backups are locked in the demo, no emails or webhooks are sent, and the demo payment form uses pay later only. The demo resets every 30 minutes.</p>
+      </details>
+      <details>
+        <summary>What is the difference between Standard and Agency?</summary>
+        <p>Standard ($39) covers one installation, for yourself or for one client, with any number of forms. Agency ($99) lets one freelancer or one agency install, modify, and run Formwell for any number of their own clients and projects.</p>
+      </details>
+      <details>
+        <summary>Can I take payments with my forms?</summary>
+        <p>Yes, payments are optional. A payment field can use a fixed price, price options, or an amount from a calculation field, and a quantity can multiply the price, in 28 currencies. Card payments go through Stripe Checkout on Stripe’s hosted page. You need your own Stripe account. Without Stripe, you can offer pay later.</p>
+      </details>
+      <details>
+        <summary>Can I embed forms on my website?</summary>
+        <p>Yes. Each form has its own public link, and you can embed it with an auto-resizing script or a plain iframe.</p>
+      </details>
+      <details>
+        <summary>Does Formwell send email or talk to Zapier?</summary>
+        <p>Email is off until you add your own SMTP login. Webhooks can send each response as JSON, optionally signed with HMAC-SHA256, to Zapier, Make, n8n, or your own server. There is no built-in Google Sheets integration; use a webhook service for Sheets. You can also export responses as CSV.</p>
+      </details>
+      <details>
+        <summary>Are there limits I should know about?</summary>
+        <p>There is no built-in Google Sheets integration, and right-to-left languages are not included. Uploaded files and signatures are not kept when a respondent saves progress to finish later.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="cta">
+        <a class="btn" href="https://formwell-demo.onrender.com/demo">Try Live Demo</a>
+        <a class="btn ghost" href="https://formwellapp.gumroad.com/l/mpsgks">Get Formwell — $39 Once</a>
+      </div>
+      <p>Formwell is commercial software. This site is a public showcase and does not include the source code. <a href="https://github.com/SwevenTech/formwell">GitHub showcase</a></p>
+    </div>
+  </footer>
+</body>
+</html>

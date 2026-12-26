@@ -11,6 +11,8 @@ Built on Node.js and SQLite. No WordPress, no database server, no monthly fees.
 
 **[▶ Try the live demo](https://formwell-demo.onrender.com/demo)** (no sign-up) &nbsp;·&nbsp; **[🛒 Get Formwell on Gumroad](https://formwellapp.gumroad.com/l/mpsgks)** (Standard $39 / Agency $99, one-time)
 
+**[Cost comparison: Formwell vs Typeform, Jotform, and Tally](comparisons/vs-typeform-jotform.md)**
+
 <img src="assets/cover.png" alt="Formwell: self-hosted form builder" width="100%">
 
 </div>
