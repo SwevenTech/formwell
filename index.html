@@ -106,6 +106,8 @@
     h2 { font-size: clamp(26px, 3.4vw, 38px); letter-spacing: -.03em; margin: 0 0 10px; }
     .sub { color: var(--muted); margin: 0 0 24px; max-width: 46rem; }
     .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .grid.two { grid-template-columns: 1fr 1fr; }
+    .card a.more { display: inline-block; margin-top: 10px; font-weight: 650; font-size: 15px; }
     .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
     .card h3 { margin: 0 0 6px; font-size: 17px; }
     .card p { margin: 0; color: var(--muted); font-size: 15px; }
@@ -127,9 +129,11 @@
     summary { cursor: pointer; font-weight: 700; padding: 12px 0; }
     details p { color: var(--muted); margin: 0 0 14px; }
     footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--muted); font-size: 14px; }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 18px 0 6px; padding: 0; list-style: none; }
+    .foot-links a { color: var(--muted); }
     .fine { font-size: 13px; color: #93a0c4; margin-top: 12px; }
     @media (max-width: 860px) {
-      .hero, .grid, .shots, .prices { grid-template-columns: 1fr; }
+      .hero, .grid, .grid.two, .shots, .prices { grid-template-columns: 1fr; }
       .nav-links .hide-sm { display: none; }
       .hero { padding-top: 36px; }
       table { display: block; overflow-x: auto; }
@@ -285,6 +289,17 @@
       </div>
     </section>
 
+    <section id="guides">
+      <h2>Guides &amp; Comparisons</h2>
+      <p class="sub">Compare Formwell with hosted form builders, or see how it fits a self-hosted setup or client work.</p>
+      <div class="grid two">
+        <article class="card"><h3>Self-hosted Typeform alternative</h3><p>A one-time payment form builder with no monthly subscription.</p><a class="more" href="typeform-alternative.html">Read more →</a></article>
+        <article class="card"><h3>Self-hosted Jotform alternative</h3><p>Collect responses without a monthly submission limit set by a plan.</p><a class="more" href="jotform-alternative.html">Read more →</a></article>
+        <article class="card"><h3>Self-hosted form builder on Node.js and SQLite</h3><p>Zero npm dependencies, one SQLite file, and no WordPress.</p><a class="more" href="self-hosted-form-builder.html">Read more →</a></article>
+        <article class="card"><h3>Client forms for freelancers and agencies</h3><p>One Agency license for any number of client projects.</p><a class="more" href="agency-client-forms.html">Read more →</a></article>
+      </div>
+    </section>
+
     <section id="faq">
       <h2>FAQ</h2>
       <details>
@@ -324,6 +339,14 @@
         <a class="btn" href="https://formwell-demo.onrender.com/demo">Try Live Demo</a>
         <a class="btn ghost" href="https://formwellapp.gumroad.com/l/mpsgks">Get Formwell — $39 Once</a>
       </div>
+      <nav aria-label="Guides and comparisons">
+        <ul class="foot-links">
+          <li><a href="typeform-alternative.html">Typeform Alternative</a></li>
+          <li><a href="jotform-alternative.html">Jotform Alternative</a></li>
+          <li><a href="self-hosted-form-builder.html">Self-Hosted Form Builder</a></li>
+          <li><a href="agency-client-forms.html">Forms for Agencies</a></li>
+        </ul>
+      </nav>
       <p>Formwell is commercial software. This site is a public showcase and does not include the source code. <a href="https://github.com/SwevenTech/formwell">GitHub showcase</a></p>
     </div>
   </footer>

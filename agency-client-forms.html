@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Self-Hosted Client Forms for Freelancers & Agencies — One-Time Agency License | Formwell</title>
+  <meta name="description" content="Build self-hosted client forms for freelancers and agencies with Formwell. Add each client’s logo, hide Formwell branding, and use one Agency license for unlimited client projects: $99 once, or $79.20 with LAUNCH20.">
+  <link rel="canonical" href="https://sweventech.github.io/formwell/agency-client-forms.html">
+  <meta name="robots" content="index,follow">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Formwell">
+  <meta property="og:title" content="Self-Hosted Client Forms for Freelancers and Agencies">
+  <meta property="og:description" content="One Agency license covers any number of client projects. Client logos, optional hidden branding, multi-step forms, quizzes, and payments. $99 once, or $79.20 with LAUNCH20.">
+  <meta property="og:url" content="https://sweventech.github.io/formwell/agency-client-forms.html">
+  <meta property="og:image" content="https://raw.githubusercontent.com/SwevenTech/formwell/main/assets/cover.png">
+  <meta property="og:image:alt" content="Formwell self-hosted form builder">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Self-Hosted Client Forms for Freelancers and Agencies">
+  <meta name="twitter:description" content="One Agency license covers any number of client projects. Client logos, optional hidden branding, multi-step forms, quizzes, and payments. $99 once, or $79.20 with LAUNCH20.">
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/SwevenTech/formwell/main/assets/cover.png">
+  <link rel="icon" href="assets/cover.png">
+  <script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Formwell",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Node.js 22.13 or newer",
+    "description": "Self-hosted form builder for freelancers and agencies building client forms. Agency license covers unlimited client projects for one freelancer or agency.",
+    "url": "https://sweventech.github.io/formwell/agency-client-forms.html",
+    "image": "https://raw.githubusercontent.com/SwevenTech/formwell/main/assets/cover.png",
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "Standard license",
+        "price": "39.00",
+        "priceCurrency": "USD",
+        "url": "https://formwellapp.gumroad.com/l/mpsgks",
+        "availability": "https://schema.org/InStock"
+      },
+      {
+        "@type": "Offer",
+        "name": "Agency license",
+        "price": "99.00",
+        "priceCurrency": "USD",
+        "url": "https://formwellapp.gumroad.com/l/mpsgks",
+        "availability": "https://schema.org/InStock"
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Can I use Formwell for client projects?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. The Agency license ($99 one-time, currently $79.20 with LAUNCH20) lets one freelancer or one agency install, modify, and run Formwell for any number of their own clients and projects. The Standard license covers one installation, for yourself or one client."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can client forms carry the client’s branding?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Each form can have its own logo and font, and you can hide the “Powered by Formwell” line under the form, so client forms can look like the client’s own."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I charge clients for setup or hosting?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. You may charge a client for setting up, customizing, or hosting Formwell for them, and the client may use that installation for their own forms. The client may not receive the source code to reuse or pass on, and you may not resell or redistribute the source code."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Where do client responses live?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "In a SQLite file, data/formwell.db, plus an uploads folder, on the server where that installation runs. There is no external database server and no WordPress."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can client forms take payments?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Payment forms can use Stripe Checkout with a Stripe account, or offer pay-later/offline checkout. Formwell takes no cut of payments."
+        }
+      }
+    ]
+  }
+]
+  </script>
+  <style>
+    :root {
+      --bg: #070a1a;
+      --bg2: #0c1230;
+      --card: rgba(255,255,255,.045);
+      --line: rgba(165,180,252,.22);
+      --text: #e8ecff;
+      --muted: #b7c0de;
+      --accent: #8b9cff;
+      --cyan: #67e8f9;
+      --pink: #f0abfc;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(ellipse 70% 45% at 8% -8%, rgba(99,102,241,.45), transparent 62%),
+        radial-gradient(ellipse 50% 40% at 100% 0%, rgba(34,211,238,.22), transparent 60%),
+        linear-gradient(180deg, #080b1d, #070a1a 40%, #0a0e24);
+      line-height: 1.55;
+    }
+    a { color: var(--cyan); }
+    img { max-width: 100%; height: auto; display: block; }
+    code { font-size: .92em; }
+    .wrap { width: min(1120px, calc(100% - 32px)); margin: 0 auto; }
+    header {
+      position: sticky; top: 0; z-index: 5;
+      backdrop-filter: blur(14px);
+      background: rgba(7,10,26,.78);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; }
+    .brand { font-weight: 800; letter-spacing: -.03em; font-size: 20px; color: #fff; text-decoration: none; }
+    .brand span { background: linear-gradient(90deg, #a5b4fc, #67e8f9); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .nav-links { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 12px 18px; border-radius: 12px; font-weight: 750; text-decoration: none;
+      color: #fff; background: linear-gradient(135deg, #6366f1, #8b5cf6 55%, #06b6d4);
+      box-shadow: 0 12px 30px -12px rgba(99,102,241,.9);
+    }
+    .btn.ghost { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.18); box-shadow: none; }
+    .btn.small { padding: 8px 12px; font-size: 14px; }
+    .hero { display: grid; grid-template-columns: 1.05fr .95fr; gap: 36px; align-items: center; padding: 56px 0 36px; }
+    h1 { font-size: clamp(32px, 4.8vw, 54px); line-height: 1.06; letter-spacing: -.035em; margin: 0 0 16px; }
+    h1 em { font-style: normal; background: linear-gradient(90deg, #a5b4fc, #67e8f9, #f0abfc); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lead { font-size: 18px; color: var(--muted); margin: 0 0 22px; max-width: 38rem; }
+    .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+    .note { color: var(--muted); font-size: 14px; margin-top: 14px; }
+    .offer { display: inline-block; margin: 0 0 16px; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(240,171,252,.45); background: rgba(240,171,252,.08); color: #f5d0fe; font-size: 14px; font-weight: 650; }
+    .crumb { font-size: 14px; color: var(--muted); margin: 0 0 10px; }
+    .crumb a { color: var(--muted); }
+    .shot { border-radius: 18px; border: 1px solid var(--line); box-shadow: 0 30px 80px -30px rgba(0,0,0,.8); }
+    section { padding: 42px 0; }
+    h2 { font-size: clamp(26px, 3.4vw, 38px); letter-spacing: -.03em; margin: 0 0 10px; }
+    h3 { letter-spacing: -.01em; }
+    .sub { color: var(--muted); margin: 0 0 24px; max-width: 46rem; }
+    .prose { color: var(--muted); max-width: 48rem; }
+    .prose strong { color: var(--text); }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .grid.two { grid-template-columns: 1fr 1fr; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+    .card h3 { margin: 0 0 6px; font-size: 17px; }
+    .card p { margin: 0; color: var(--muted); font-size: 15px; }
+    .card a.more { display: inline-block; margin-top: 10px; font-weight: 650; font-size: 15px; }
+    .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    figure { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+    figcaption { padding: 12px 14px 14px; color: var(--muted); font-size: 14px; }
+    figcaption strong { color: var(--text); display: block; margin-bottom: 2px; }
+    table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+    th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: #c7d2fe; }
+    tr:last-child td { border-bottom: 0; }
+    .win { color: #a7f3d0; font-weight: 750; }
+    .prices { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .price { padding: 24px; }
+    .price .amt { font-size: 44px; font-weight: 800; letter-spacing: -.04em; margin: 6px 0; }
+    .price .amt s { font-size: 24px; color: var(--muted); font-weight: 600; margin-right: 8px; }
+    .price ul { margin: 0 0 18px; padding-left: 18px; color: var(--muted); }
+    .price.featured { border-color: rgba(103,232,249,.55); box-shadow: 0 0 0 1px rgba(103,232,249,.25) inset; }
+    ol.steps { color: var(--muted); max-width: 48rem; padding-left: 22px; }
+    ol.steps li { margin: 0 0 10px; }
+    ol.steps strong { color: var(--text); }
+    details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 4px 16px; margin: 10px 0; }
+    summary { cursor: pointer; font-weight: 700; padding: 12px 0; }
+    details p { color: var(--muted); margin: 0 0 14px; }
+    footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--muted); font-size: 14px; }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 18px 0 6px; padding: 0; list-style: none; }
+    .foot-links a { color: var(--muted); }
+    .fine { font-size: 13px; color: #93a0c4; margin-top: 12px; }
+    @media (max-width: 860px) {
+      .hero, .grid, .grid.two, .shots, .prices { grid-template-columns: 1fr; }
+      .nav-links .hide-sm { display: none; }
+      .hero { padding-top: 32px; }
+      table { display: block; overflow-x: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html">Form<span>well</span></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="hide-sm" href="index.html#features">Features</a>
+        <a class="hide-sm" href="#compare">Compare</a>
+        <a class="hide-sm" href="#pricing">Pricing</a>
+        <a class="btn ghost small" href="https://formwell-demo.onrender.com/demo">Try Live Demo</a>
+        <a class="btn small" href="https://formwellapp.gumroad.com/l/mpsgks">Get Formwell — $31.20 with LAUNCH20</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <section class="hero">
+      <div>
+        <p class="crumb"><a href="index.html">Formwell</a> › Forms for agencies</p>
+        <p class="offer">Agency license · Unlimited client projects · One-time</p>
+        <h1>Self-hosted <em>client forms</em> for freelancers and agencies.</h1>
+        <p class="lead">Build contact forms, quote requests, quizzes, and payment forms for your clients with Formwell. Add each client’s logo, hide “Powered by Formwell”, and cover any number of client projects with one Agency license: $99 once, or $79.20 with LAUNCH20.</p>
+        <div class="cta">
+          <a class="btn" href="https://formwell-demo.onrender.com/demo">Try Live Demo</a>
+          <a class="btn ghost" href="https://formwellapp.gumroad.com/l/mpsgks">Get Formwell — 20% off with LAUNCH20</a>
+        </div>
+        <p class="note">No sign-up for the demo; it resets every 30 minutes. LAUNCH20 is applied automatically at checkout: Standard $31.20 (normally $39), Agency $79.20 (normally $99), for the first 15 buyers through January 1, 2027.</p>
+      </div>
+      <img class="shot" src="assets/quote-spanish.png" width="1280" height="900" alt="Multi-page client quote form in Spanish">
+    </section>
+
+    <section id="why">
+      <h2>Client forms without a per-client subscription</h2>
+      <p class="prose">Freelancers and agencies often end up paying for a hosted form tool on every client site, or juggling WordPress plugins and their updates. Formwell is a small Node.js app with one SQLite file per installation. The <strong>Agency license</strong> is a one-time purchase that lets one freelancer or agency run Formwell for any number of their own clients and projects, and you may charge clients for setup, customization, or hosting.</p>
+      <div class="grid" style="margin-top:22px">
+        <article class="card"><h3>Client branding</h3><p>A logo per form, left or centered, a font choice, and an option to hide “Powered by Formwell”.</p></article>
+        <article class="card"><h3>Unlimited client projects</h3><p>The Agency license covers any number of one freelancer’s or agency’s own clients and projects.</p></article>
+        <article class="card"><h3>Charge for your work</h3><p>You may charge clients for setup, customization, or hosting. No reselling the source code.</p></article>
+      </div>
+    </section>
+
+    <section id="compare">
+      <h2>Standard vs Agency license</h2>
+      <table>
+        <thead><tr><th></th><th>Standard</th><th>Agency</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Price</strong></td><td>$39 one-time</td><td class="win">$99 one-time</td></tr>
+          <tr><td><strong>With LAUNCH20</strong></td><td>$31.20</td><td class="win">$79.20</td></tr>
+          <tr><td><strong>Who it is for</strong></td><td>Yourself or one client</td><td class="win">One freelancer or agency</td></tr>
+          <tr><td><strong>Client projects</strong></td><td>One installation; each additional client or project needs another license</td><td class="win">Any number of their own clients and projects</td></tr>
+          <tr><td><strong>Charge clients for setup or hosting</strong></td><td>Yes</td><td>Yes</td></tr>
+          <tr><td><strong>Features</strong></td><td>Full Formwell</td><td>Full Formwell</td></tr>
+        </tbody>
+      </table>
+      <p class="fine">Neither license allows reselling, sharing, or redistributing the source code, or offering Formwell itself as a hosted service to others.</p>
+    </section>
+
+    <section id="features">
+      <h2>Forms you can deliver for clients</h2>
+      <div class="grid">
+        <article class="card"><h3>Multi-step quote requests</h3><p>Conditional fields and calculation fields for live estimates.</p></article>
+        <article class="card"><h3>Quizzes &amp; scoring</h3><p>Lead-generation quizzes with points, results, and answer review.</p></article>
+        <article class="card"><h3>Payment forms</h3><p>Stripe payments or pay-later/offline checkout for tickets, deposits, and orders.</p></article>
+        <article class="card"><h3>7 built-in languages</h3><p>Useful for clients with multilingual audiences.</p></article>
+        <article class="card"><h3>Submissions export</h3><p>CSV export, printable responses, and JSON webhooks.</p></article>
+        <article class="card"><h3>Embed anywhere</h3><p>Drop forms into any client website with a script or iframe.</p></article>
+      </div>
+    </section>
+
+    <section id="screens">
+      <h2>Screenshots</h2>
+      <div class="shots">
+        <figure>
+          <img src="assets/builder-editor.png" width="1280" height="900" loading="lazy" alt="Formwell drag-and-drop builder editor">
+          <figcaption><strong>Drag-and-drop builder</strong> Build client forms by clicking or dragging fields onto the canvas.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/payment-form.png" width="1280" height="900" loading="lazy" alt="Payment form with ticket price options">
+          <figcaption><strong>Payment forms</strong> Price options, quantity, and pay later or Stripe Checkout.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <h2>Pay once. Keep the builder.</h2>
+      <p class="sub">Both licenses are on the same Gumroad page. Choose Standard or Agency at checkout. Launch offer: <strong>LAUNCH20</strong> takes 20% off, applied automatically at checkout. Standard is $31.20 instead of $39, and Agency is $79.20 instead of $99, for the first 15 buyers through January 1, 2027.</p>
+      <div class="prices">
+        <article class="card price">
+          <h3>Standard</h3>
+          <div class="amt"><s>$39</s>$31.20</div>
+          <p class="note" style="margin-top:0">One-time · one installation · with LAUNCH20</p>
+          <ul>
+            <li>For yourself or one client, with any number of forms</li>
+            <li>Full source code, setup guide, and automated tests</li>
+            <li>A separate local copy for development or testing is allowed</li>
+          </ul>
+          <a class="btn ghost" href="https://formwellapp.gumroad.com/l/mpsgks">Get Standard — $31.20 with LAUNCH20</a>
+        </article>
+        <article class="card price featured">
+          <h3>Agency</h3>
+          <div class="amt"><s>$99</s>$79.20</div>
+          <p class="note" style="margin-top:0">One-time · unlimited client projects · with LAUNCH20</p>
+          <ul>
+            <li>One freelancer or agency, any number of their own clients and projects</li>
+            <li>You may charge clients for setup, customization, or hosting</li>
+            <li>No reselling or redistributing the source code</li>
+          </ul>
+          <a class="btn" href="https://formwellapp.gumroad.com/l/mpsgks">Get Agency — $79.20 with LAUNCH20</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2>FAQ</h2>
+      <details>
+        <summary>Can I use Formwell for client projects?</summary>
+        <p>Yes. The Agency license ($99 one-time, currently $79.20 with LAUNCH20) lets one freelancer or one agency install, modify, and run Formwell for any number of their own clients and projects. The Standard license covers one installation, for yourself or one client.</p>
+      </details>
+      <details>
+        <summary>Can client forms carry the client’s branding?</summary>
+        <p>Yes. Each form can have its own logo and font, and you can hide the “Powered by Formwell” line under the form, so client forms can look like the client’s own.</p>
+      </details>
+      <details>
+        <summary>Can I charge clients for setup or hosting?</summary>
+        <p>Yes. You may charge a client for setting up, customizing, or hosting Formwell for them, and the client may use that installation for their own forms. The client may not receive the source code to reuse or pass on, and you may not resell or redistribute the source code.</p>
+      </details>
+      <details>
+        <summary>Where do client responses live?</summary>
+        <p>In a SQLite file, data/formwell.db, plus an uploads folder, on the server where that installation runs. There is no external database server and no WordPress.</p>
+      </details>
+      <details>
+        <summary>Can client forms take payments?</summary>
+        <p>Yes. Payment forms can use Stripe Checkout with a Stripe account, or offer pay-later/offline checkout. Formwell takes no cut of payments.</p>
+      </details>
+    </section>
+
+    <section id="guides">
+      <h2>More guides and comparisons</h2>
+      <div class="grid two">
+        <article class="card"><h3>Formwell overview</h3><p>Features, screenshots, the 3-year cost comparison, and pricing on one page.</p><a class="more" href="index.html">Read more →</a></article>
+        <article class="card"><h3>Self-hosted Typeform alternative</h3><p>A one-time payment form builder with no monthly subscription.</p><a class="more" href="typeform-alternative.html">Read more →</a></article>
+        <article class="card"><h3>Self-hosted Jotform alternative</h3><p>Collect responses without a monthly submission limit set by a plan.</p><a class="more" href="jotform-alternative.html">Read more →</a></article>
+        <article class="card"><h3>Self-hosted form builder on Node.js and SQLite</h3><p>Zero npm dependencies, one SQLite file, and no WordPress.</p><a class="more" href="self-hosted-form-builder.html">Read more →</a></article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="cta">
+        <a class="btn" href="https://formwell-demo.onrender.com/demo">Try Live Demo</a>
+        <a class="btn ghost" href="https://formwellapp.gumroad.com/l/mpsgks">Get Formwell — $31.20 with LAUNCH20</a>
+      </div>
+      <nav aria-label="Guides and comparisons">
+        <ul class="foot-links">
+        <li><a href="index.html">Formwell home</a></li>
+        <li><a href="typeform-alternative.html">Typeform Alternative</a></li>
+        <li><a href="jotform-alternative.html">Jotform Alternative</a></li>
+        <li><a href="self-hosted-form-builder.html">Self-Hosted Form Builder</a></li>
+        <li><span aria-current="page">Forms for Agencies</span></li>
+        </ul>
+      </nav>
+      <p>Formwell is commercial software. This site is a public showcase and does not include the source code. <a href="https://github.com/SwevenTech/formwell">GitHub showcase</a></p>
+    </div>
+  </footer>
+</body>
+</html>
